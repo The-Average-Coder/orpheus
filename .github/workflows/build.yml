@@ -1,0 +1,21 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the core and storage
+        run: swift test --package-path OrpheusKit
+      - name: Build the Mac app
+        run: |
+          xcodebuild build -project Orpheus.xcodeproj -scheme Orpheus \
+            -destination 'platform=macOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
