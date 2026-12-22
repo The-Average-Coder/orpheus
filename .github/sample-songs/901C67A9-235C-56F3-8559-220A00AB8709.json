@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "song": {
+    "id": "901C67A9-235C-56F3-8559-220A00AB8709",
+    "about": "Leaving town late",
+    "allCards": [
+      {
+        "id": "B50380C3-FA35-5152-93F2-B3EDF58F721F",
+        "text": "Porch light on for no one",
+        "kind": "lyric",
+        "kindIsChosen": false,
+        "position": {
+          "x": 48,
+          "y": 40
+        },
+        "createdAt": 788003000.0,
+        "changedAt": 788003000.0
+      },
+      {
+        "id": "6FC8BC3A-12C7-5B25-BBBE-BF3BD95C002C",
+        "text": "Last bus gone an hour ago",
+        "kind": "lyric",
+        "kindIsChosen": false,
+        "position": {
+          "x": 48,
+          "y": 140
+        },
+        "createdAt": 788003001.0,
+        "changedAt": 788003001.0
+      },
+      {
+        "id": "1E1766B4-1E0C-5302-8074-8FEFE1FDF8F8",
+        "text": "I keep the kettle warm and I leave the hall light burning all night",
+        "kind": "lyric",
+        "kindIsChosen": false,
+        "position": {
+          "x": 48,
+          "y": 240
+        },
+        "createdAt": 788003002.0,
+        "changedAt": 788003002.0
+      },
+      {
+        "id": "72004943-35EC-575A-9308-3AC955CF5771",
+        "text": "E G A G",
+        "kind": "melody",
+        "kindIsChosen": true,
+        "position": {
+          "x": 420,
+          "y": 52
+        },
+        "createdAt": 788003003.0,
+        "changedAt": 788003003.0
+      },
+      {
+        "id": "7D879F40-A745-56A1-8199-A02E73098D5D",
+        "text": "Am F C G",
+        "kind": "chords",
+        "kindIsChosen": false,
+        "position": {
+          "x": 420,
+          "y": 170
+        },
+        "createdAt": 788003004.0,
+        "changedAt": 788003004.0
+      },
+      {
+        "id": "476ACD29-9EA5-59A3-8054-7AEC5B0CA870",
+        "text": "Slow piano, left hand only",
+        "kind": "instrument",
+        "kindIsChosen": false,
+        "position": {
+          "x": 700,
+          "y": 170
+        },
+        "createdAt": 788003005.0,
+        "changedAt": 788003005.0
+      },
+      {
+        "id": "8A8F0A77-0CFC-54A3-8126-EB74D7D8F0DF",
+        "text": "Feels like 2am in November",
+        "kind": "note",
+        "kindIsChosen": false,
+        "position": {
+          "x": 700,
+          "y": 320
+        },
+        "createdAt": 788003006.0,
+        "changedAt": 788003006.0
+      },
+      {
+        "id": "F713508D-BDFD-5BE5-B394-969964F42C72",
+        "text": "Dm Bb F",
+        "kind": "chords",
+        "kindIsChosen": false,
+        "position": {
+          "x": 420,
+          "y": 300
+        },
+        "createdAt": 788003007.0,
+        "changedAt": 788003007.0
+      }
+    ],
+    "createdAt": 788003000.0,
+    "detailsChangedAt": 788003000.0,
+    "title": "Night Bus"
+  }
+}

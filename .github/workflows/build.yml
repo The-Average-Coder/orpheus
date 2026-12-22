@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   mac:
     runs-on: macos-26
@@ -19,3 +23,16 @@ jobs:
         run: |
           xcodebuild build -project Orpheus.xcodeproj -scheme Orpheus \
             -destination 'platform=macOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      # Unsigned builds aren't sandboxed, so the app can open the sample songs from here.
+      - name: Take a picture of the app
+        run: |
+          cp -R .github/sample-songs "$RUNNER_TEMP/songs"
+          app=build/Build/Products/Debug/Orpheus.app/Contents/MacOS/Orpheus
+          "$app" -dataFolder "$RUNNER_TEMP/songs" &
+          sleep 15
+          screencapture -x orpheus.png
+          kill $!
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picture
+          path: orpheus.png
