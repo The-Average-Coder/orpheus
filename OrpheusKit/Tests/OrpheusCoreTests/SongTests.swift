@@ -26,7 +26,7 @@ struct SongTests {
 
     @Test func movingACardBringsItToTheFrontAndKeepsItOnTheCanvas() throws {
         var song = try makeSong()
-        let first = try #require(song.addCard("one", at: origin, now: start))
+        let first = try song.requireCard("one", at: origin, now: start)
         song.addCard("two", at: origin, now: start)
         song.moveCard(first, to: CanvasPoint(x: -20, y: 50), now: later)
         #expect(song.cards.map(\.text) == ["two", "one"])
@@ -36,7 +36,7 @@ struct SongTests {
 
     @Test func editingGuessesTheKindAgainUntilThePersonChoosesOne() throws {
         var song = try makeSong()
-        let id = try #require(song.addCard("Am F", at: origin))
+        let id = try song.requireCard("Am F", at: origin)
         song.editCard(id, text: "Porch light on")
         #expect(song.cards[0].kind == .lyric)
         song.setKind(.note, ofCard: id)
@@ -46,7 +46,7 @@ struct SongTests {
 
     @Test func choosingTheGuessedKindStillCountsAsAChoice() throws {
         var song = try makeSong()
-        let id = try #require(song.addCard("Am F", at: origin))
+        let id = try song.requireCard("Am F", at: origin)
         song.setKind(.chords, ofCard: id)
         song.editCard(id, text: "Porch light on")
         #expect(song.cards[0].kind == .chords)
@@ -54,7 +54,7 @@ struct SongTests {
 
     @Test func editingToNothingChangesNothing() throws {
         var song = try makeSong()
-        let id = try #require(song.addCard("one", at: origin, now: start))
+        let id = try song.requireCard("one", at: origin, now: start)
         let before = song
         song.editCard(id, text: " ", now: later)
         #expect(song == before)
@@ -62,7 +62,7 @@ struct SongTests {
 
     @Test func deletedCardsAreHiddenButKept() throws {
         var song = try makeSong()
-        let id = try #require(song.addCard("one", at: origin))
+        let id = try song.requireCard("one", at: origin)
         song.deleteCard(id)
         #expect(song.cards.isEmpty)
         #expect(song.allCards.count == 1)
@@ -79,25 +79,25 @@ struct SongHistoryTests {
         history.record(song)
         song.addCard("one", at: CanvasPoint(x: 0, y: 0), now: start)
 
-        song = try #require(history.undo(song, now: later))
+        song = try history.requireUndo(song, now: later)
         #expect(song.cards.isEmpty)
         #expect(song.allCards.first?.deletedAt == later)
         #expect(!history.canUndo)
 
-        song = try #require(history.redo(song, now: later))
+        song = try history.requireRedo(song, now: later)
         #expect(song.cards.map(\.text) == ["one"])
         #expect(!history.canRedo)
     }
 
     @Test func undoingIsDatedNowButLeavesOtherCardsAlone() throws {
         var song = try #require(Song(about: "x", now: start))
-        let moved = try #require(song.addCard("moved", at: CanvasPoint(x: 0, y: 0), now: start))
+        let moved = try song.requireCard("moved", at: CanvasPoint(x: 0, y: 0), now: start)
         song.addCard("still", at: CanvasPoint(x: 0, y: 0), now: start)
         var history = SongHistory()
         history.record(song)
         song.moveCard(moved, to: CanvasPoint(x: 9, y: 9), now: start)
 
-        song = try #require(history.undo(song, now: later))
+        song = try history.requireUndo(song, now: later)
         #expect(song.cards.first { $0.text == "moved" }?.changedAt == later)
         #expect(song.cards.first { $0.text == "moved" }?.position == CanvasPoint(x: 0, y: 0))
         #expect(song.cards.first { $0.text == "still" }?.changedAt == start)
@@ -108,7 +108,7 @@ struct SongHistoryTests {
         var history = SongHistory()
         history.record(song)
         song.changeDetails(about: "y", title: "")
-        song = try #require(history.undo(song))
+        song = try history.requireUndo(song)
         #expect(song.about == "x")
         history.record(song)
         #expect(!history.canRedo)
@@ -132,5 +132,28 @@ struct PlacementTests {
     @Test func usesTheMiddleWhenEverythingIsTaken() {
         let spot = Placement.freeSpot(width: 200, height: 80, in: visible, avoiding: [visible])
         #expect(spot == CanvasPoint(x: 300, y: 360))
+    }
+}
+
+// #require can't call a mutating function itself.
+
+extension Song {
+    fileprivate mutating func requireCard(
+        _ text: String, at position: CanvasPoint, now: Date = .now
+    ) throws -> Card.ID {
+        let id = addCard(text, at: position, now: now)
+        return try #require(id)
+    }
+}
+
+extension SongHistory {
+    fileprivate mutating func requireUndo(_ current: Song, now: Date = .now) throws -> Song {
+        let song = undo(current, now: now)
+        return try #require(song)
+    }
+
+    fileprivate mutating func requireRedo(_ current: Song, now: Date = .now) throws -> Song {
+        let song = redo(current, now: now)
+        return try #require(song)
     }
 }

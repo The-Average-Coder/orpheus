@@ -20,6 +20,7 @@ jobs:
       - name: Test the core and storage
         run: swift test --package-path OrpheusKit
       - name: Build the Mac app
+        if: ${{ !cancelled() }}
         run: |
           xcodebuild build -project Orpheus.xcodeproj -scheme Orpheus \
             -destination 'platform=macOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
