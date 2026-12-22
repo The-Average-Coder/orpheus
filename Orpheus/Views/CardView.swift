@@ -50,7 +50,6 @@ struct CardView: View {
         .onChange(of: isEditing, initial: true) { wasEditing, isEditing in
             if isEditing {
                 draft = card.text
-                isTextFocused = true
             } else if wasEditing {
                 saveDraft()
             }
@@ -72,6 +71,7 @@ struct CardView: View {
             .foregroundStyle(isSelected ? Theme.onSelected : card.kind.textColor)
             .frame(width: Self.maxTextWidth, alignment: .leading)
             .focused($isTextFocused)
+            .onAppear { isTextFocused = true }
             .onSubmit { isEditing = false }
             .onExitCommand {
                 draft = card.text
